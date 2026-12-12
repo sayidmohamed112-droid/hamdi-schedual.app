@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xamdi Schedule | University Planner</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <h2><i class="fa-solid fa-graduation-cap"></i> Xamdi Schedule</h2>
+
+    <div class="profile">
+        <div class="avatar">US</div>
+        <div>
+            <b id="studentName">University Student</b>
+            <small>University Account</small>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#dashboard" class="active"><i class="fa fa-house"></i> Dashboard</a>
+        <a href="#courses"><i class="fa fa-book-open"></i> My Courses</a>
+        <a href="#tasks"><i class="fa fa-list-check"></i> My Tasks</a>
+        <a href="#assignments"><i class="fa fa-file-pen"></i> Assignments</a>
+        <a href="#timetable"><i class="fa fa-calendar"></i> Class Timetable</a>
+        <a href="#exams"><i class="fa fa-graduation-cap"></i> University Exams</a>
+        <a href="#assistant"><i class="fa fa-robot"></i> Xamdi AI Assistant</a>
+        <a href="#progress"><i class="fa fa-chart-line"></i> Academic Progress</a>
+        <a href="#settings"><i class="fa fa-gear"></i> Settings</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <button id="menuBtn"><i class="fa fa-bars"></i></button>
+    <h3 id="pageTitle">Dashboard</h3>
+    <span id="currentDate"></span>
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+
+    <div class="welcome">
+        <div>
+            <span>UNIVERSITY STUDENT PORTAL</span>
+            <h1>Welcome Back, <b id="welcomeName">Student</b> 👋</h1>
+            <p>Manage your university life and achieve academic success.</p>
+            <div class="academic-info">
+                <span>Academic Year: 2026–2027</span>
+                <span>Semester: Semester One</span>
+            </div>
+        </div>
+        <i class="fa fa-graduation-cap"></i>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <i class="fa fa-book"></i>
+            <p>Total Courses</p>
+            <h2 id="totalCourses">0</h2>
+        </div>
+        <div class="stat">
+            <i class="fa fa-file-pen"></i>
+            <p>Pending Assignments</p>
+            <h2 id="pendingAssignments">0</h2>
+        </div>
+        <div class="stat">
+            <i class="fa fa-circle-check"></i>
+            <p>Completed Assignments</p>
+            <h2 id="completedAssignments">0</h2>
+        </div>
+        <div class="stat">
+            <i class="fa fa-calendar-days"></i>
+            <p>Upcoming Exams</p>
+            <h2 id="upcomingExams">0</h2>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Today's University Schedule</h3>
+            <div id="todaySchedule">No lectures scheduled.</div>
+        </div>
+
+        <div class="card">
+            <h3>Assignment Progress</h3>
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+            <h2 id="progressText">0%</h2>
+            <p>Overall completion</p>
+        </div>
+
+        <div class="card">
+            <h3>Academic Reminders</h3>
+            <div id="dashboardTasks">No reminders.</div>
+        </div>
+
+        <div class="card">
+            <h3>Upcoming Deadlines</h3>
+            <div id="dashboardDeadlines">No deadlines.</div>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="page">
+    <div class="heading">
+        <div>
+            <h1>My University Courses</h1>
+            <p>Manage your faculty courses and lecturers.</p>
+        </div>
+        <button onclick="addCourse()">+ Add Course</button>
+    </div>
+
+    <div class="info-grid">
+        <div class="card">
+            <h3>Faculty</h3>
+            <p id="facultyDisplay">Computer Science & IT</p>
+        </div>
+        <div class="card">
+            <h3>Department</h3>
+            <p id="departmentDisplay">Information Technology</p>
+        </div>
+        <div class="card">
+            <h3>Academic Year</h3>
+            <p>2026–2027</p>
+        </div>
+        <div class="card">
+            <h3>Semester</h3>
+            <p>Semester One</p>
+        </div>
+    </div>
+
+    <div id="coursesList" class="cards"></div>
+</section>
+
+<!-- TASKS -->
+<section id="tasks" class="page">
+    <div class="heading">
+        <div>
+            <h1>My Academic Tasks</h1>
+            <p>Manage your university activities and reminders.</p>
+        </div>
+        <button onclick="addTask()">+ Add Task</button>
+    </div>
+    <div id="tasksList"></div>
+</section>
+
+<!-- ASSIGNMENTS -->
+<section id="assignments" class="page">
+    <div class="heading">
+        <div>
+            <h1>University Assignments</h1>
+            <p>Organize coursework and submission deadlines.</p>
+        </div>
+        <button onclick="addAssignment()">+ Add Assignment</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><p>Total Assignments</p><h2 id="allAssignments">0</h2></div>
+        <div class="stat"><p>In Progress</p><h2 id="inProgress">0</h2></div>
+        <div class="stat"><p>Completed</p><h2 id="doneAssignments">0</h2></div>
+        <div class="stat"><p>Overdue</p><h2 id="overdue">0</h2></div>
+    </div>
+
+    <div id="assignmentsList"></div>
+</section>
+
+<!-- TIMETABLE -->
+<section id="timetable" class="page">
+    <div class="heading">
+        <div>
+            <h1>University Class Timetable</h1>
+            <p>Manage lectures and personal study sessions.</p>
+        </div>
+        <div>
+            <button class="secondary" onclick="suggestPlan()">Suggest Study Plan</button>
+            <button onclick="addSession()">+ Add Session</button>
+        </div>
+    </div>
+
+    <div id="timetableList" class="cards"></div>
+</section>
+
+<!-- EXAMINATIONS -->
+<section id="exams" class="page">
+    <div class="heading">
+        <div>
+            <h1>University Examinations</h1>
+            <p>Prepare for semester examinations.</p>
+        </div>
+        <button onclick="addExam()">+ Add Examination</button>
+    </div>
+
+    <div id="examsList" class="cards"></div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="assistant" class="page">
+    <div class="heading">
+        <div>
+            <h1>Xamdi AI Assistant 🤖</h1>
+            <p>Your personal university learning assistant.</p>
+        </div>
+        <button class="secondary" onclick="clearChat()">Clear Chat</button>
+    </div>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="avatar">AI</div>
+            <div>
+                <b>Xamdi AI</b>
+                <small>University Study Assistant</small>
+            </div>
+            <span>● Online</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="message ai">
+                Hello University Student! 👋
+
+                Welcome to Xamdi AI. I can help you understand difficult university subjects, solve mathematics problems, explain IT and networking, and prepare for examinations.
+            </div>
+        </div>
+
+        <div class="examples">
+            <button onclick="quickAsk('Explain computer networking simply')">Computer Networking</button>
+            <button onclick="quickAsk('Explain mathematics step by step')">Mathematics</button>
+            <button onclick="quickAsk('Generate university examination questions')">Exam Questions</button>
+        </div>
+
+        <form id="chatForm">
+            <input id="chatInput" placeholder="Ask Xamdi AI anything..." required>
+            <button type="submit"><i class="fa fa-paper-plane"></i></button>
+        </form>
+    </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="page">
+    <h1>Academic Progress</h1>
+    <p>Monitor your university performance.</p>
+
+    <div class="stats">
+        <div class="stat"><p>Courses</p><h2 id="pCourses">0</h2></div>
+        <div class="stat"><p>Completed Assignments</p><h2 id="pAssignments">0</h2></div>
+        <div class="stat"><p>Completed Tasks</p><h2 id="pTasks">0</h2></div>
+        <div class="stat"><p>Study Sessions</p><h2 id="pSessions">0</h2></div>
+    </div>
+
+    <div class="card">
+        <h3>Academic Completion Rate</h3>
+        <div class="progress"><div id="progressBar2"></div></div>
+        <h2 id="progressText2">0%</h2>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+    <h1>University Student Settings</h1>
+
+    <div class="card settings-card">
+        <h3>Student Information</h3>
+
+        <label>Student Name</label>
+        <input id="nameInput" placeholder="Enter your name">
+
+        <label>Faculty</label>
+        <input id="facultyInput" placeholder="Enter your faculty">
+
+        <label>Department</label>
+        <input id="departmentInput" placeholder="Enter your department">
+
+        <label>Academic Year</label>
+        <input id="yearInput" placeholder="2026-2027">
+
+        <label>Semester</label>
+        <select id="semesterInput">
+            <option>Semester One</option>
+            <option>Semester Two</option>
+            <option>Summer Semester</option>
+        </select>
+
+        <button onclick="saveSettings()">Save Information</button>
+    </div>
+
+    <div class="card settings-card">
+        <h3>Data Management</h3>
+        <button onclick="exportData()">Export My Data</button>
+        <button class="danger" onclick="resetData()">Reset Application</button>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    © 2026 Xamdi Schedule | University Student Planner
+</footer>
+
+</main>
+</body>
+</html>
